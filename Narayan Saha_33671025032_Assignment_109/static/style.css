@@ -1,0 +1,157 @@
+:root {
+  --steel-900: #1f2933;
+  --steel-700: #3e4c59;
+  --steel-500: #7b8794;
+  --steel-100: #e4e7eb;
+  --steel-50: #f5f7fa;
+  --amber: #f0a500;
+  --red: #c62828;
+  --red-bg: #fdecea;
+  --green: #2e7d32;
+  --green-bg: #e8f5e9;
+  --blue: #1565c0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--steel-50);
+  color: var(--steel-900);
+}
+
+.hidden { display: none !important; }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--steel-900);
+  color: #fff;
+  border-bottom: 4px solid var(--amber);
+}
+.topbar h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+.subtitle { margin: 2px 0 0; color: var(--steel-100); font-size: 0.85rem; }
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.today-label { font-size: 0.85rem; color: var(--steel-100); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.card {
+  background: #fff;
+  border-radius: 6px;
+  padding: 18px 20px;
+  border-left: 6px solid var(--steel-500);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+.card-label { font-size: 0.8rem; text-transform: uppercase; color: var(--steel-700); letter-spacing: 0.8px; }
+.card-value { font-size: 2.4rem; font-weight: 700; margin-top: 4px; }
+.card-total { border-left-color: var(--blue); }
+.card-overdue { border-left-color: var(--red); }
+.card-overdue .card-value { color: var(--red); }
+.card-ok { border-left-color: var(--green); }
+.card-ok .card-value { color: var(--green); }
+
+.message {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.message.success { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+.message.error { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+
+.table-wrap {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--steel-100); }
+th { background: var(--steel-100); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--steel-700); }
+td.empty { text-align: center; color: var(--steel-500); padding: 32px; }
+
+/* Overdue machines are highlighted in red. */
+tr.overdue { background: var(--red-bg); }
+tr.overdue td { color: var(--red); font-weight: 600; }
+tr.overdue td:first-child { border-left: 6px solid var(--red); }
+tr.on-track td:first-child { border-left: 6px solid var(--green); }
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.badge-overdue { background: var(--red); color: #fff; }
+.badge-ok { background: var(--green); color: #fff; }
+.due-note { display: block; font-size: 0.75rem; font-weight: 400; opacity: 0.85; }
+
+.btn {
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #0d47a1; }
+.btn-secondary { background: var(--steel-100); color: var(--steel-900); }
+.btn-secondary:hover:not(:disabled) { background: #cbd2d9; }
+
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 24px;
+  width: min(420px, 92vw);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+dialog::backdrop { background: rgba(31, 41, 51, 0.6); }
+dialog h2 { margin: 0 0 4px; }
+.dialog-machine { margin: 0 0 16px; color: var(--steel-700); font-weight: 600; }
+dialog label { display: block; margin-bottom: 6px; font-size: 0.9rem; }
+dialog input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid var(--steel-500);
+  border-radius: 4px;
+}
+.dialog-error { color: var(--red); margin: 10px 0 0; font-size: 0.9rem; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+/* Tablet and mobile: summary stacks, the table becomes a list of cards. */
+@media (max-width: 760px) {
+  .summary { grid-template-columns: 1fr; }
+  .topbar { padding: 14px 16px; }
+
+  table, thead, tbody, tr, td { display: block; width: 100%; }
+  thead { position: absolute; left: -9999px; }
+  tr { border-bottom: 8px solid var(--steel-50); padding: 8px 0; }
+  td { border: none; padding: 6px 16px; display: flex; justify-content: space-between; gap: 12px; }
+  td::before { content: attr(data-label); color: var(--steel-700); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+  tr.overdue td, tr.on-track td { border-left: none !important; }
+  tr.overdue { border-left: 6px solid var(--red); }
+  tr.on-track { border-left: 6px solid var(--green); }
+  td.empty { display: block; }
+  td.empty::before { content: none; }
+}

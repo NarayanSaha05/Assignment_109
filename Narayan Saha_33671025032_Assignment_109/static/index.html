@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine Maintenance Scheduler</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Machine Maintenance Scheduler</h1>
+      <p class="subtitle">Industrial equipment servicing dashboard</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="today-label" class="today-label"></span>
+      <button id="refresh-btn" class="btn btn-secondary" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary" aria-label="Summary">
+      <article class="card card-total">
+        <span class="card-label">Total Machines</span>
+        <span id="count-total" class="card-value">-</span>
+      </article>
+      <article class="card card-overdue">
+        <span class="card-label">Overdue</span>
+        <span id="count-overdue" class="card-value">-</span>
+      </article>
+      <article class="card card-ok">
+        <span class="card-label">On Track</span>
+        <span id="count-ok" class="card-value">-</span>
+      </article>
+    </section>
+
+    <div id="message" class="message hidden" role="alert"></div>
+
+    <section class="table-wrap" aria-label="Machines">
+      <table id="machine-table">
+        <thead>
+          <tr>
+            <th>Machine</th>
+            <th>Last Maintenance</th>
+            <th>Interval (days)</th>
+            <th>Next Due</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="machine-body">
+          <tr><td colspan="6" class="empty">Loading...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="update-dialog" aria-labelledby="dialog-title">
+    <form id="update-form" method="dialog" novalidate>
+      <h2 id="dialog-title">Log Maintenance</h2>
+      <p id="dialog-machine" class="dialog-machine"></p>
+      <label for="maintenance-date">Date service was completed</label>
+      <input type="date" id="maintenance-date" name="maintenance-date" required>
+      <p id="dialog-error" class="dialog-error hidden" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="save-btn" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
